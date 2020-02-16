@@ -20,7 +20,7 @@ Testable properties:
     * source_name - The name of the file that triggered the workflow
     * source_stem - Same as `source_name` but without file extensions
     * file_path - The full path of the individual files being considered, if the original file is an archive, this will bind to the extracted files
-curator
+
 ### Hopper config
 
 | Name      | Multi | Format | Description
