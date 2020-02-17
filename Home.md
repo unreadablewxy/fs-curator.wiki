@@ -1,6 +1,6 @@
 Think of this wiki as an "operations manual" for how to deploy the service to solve problems.
 
-Below is a brief on configuration concepts. For a full list of all configuration properties and how to use them see the [Configurations Reference](../Configuration-reference)
+Below is a brief on configuration concepts. For a full list of all configuration properties and how to use them see the [Configurations Reference](./Configuration-reference)
 
 # How it works
 
