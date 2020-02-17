@@ -35,4 +35,4 @@ To reference capture groups in comparisons, prepend the name with a `%`
 include = %file_plain_name /..expression../
 ```
 
-Be aware, there are no early checks to ensure the variables required by a particular component of the processing pipeline is actually available. If a value isn't available, it is not replaced. More hand holding will be added in the future when it is properly designed.
+Be aware, there are no early checks to ensure the variables required by a particular component of the processing pipeline is actually available. If a value isn't available, behavior is undefined. Most likely the service will crash. More hand holding will be added in the future when it is properly designed.
