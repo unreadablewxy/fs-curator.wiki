@@ -15,7 +15,7 @@ These properties are common to `hopper`, `transform`, and `store` configurations
 
 Testable properties:
 
-    * source_type - The file that triggered the workflow, "directory" or "file"
+    * source_type - What triggered the workflow, "directory" or "file"
     * source_path - The full path to the file or directory that triggered the workflow
     * source_name - The name of the file that triggered the workflow
     * source_stem - Same as `source_name` but without file extensions
