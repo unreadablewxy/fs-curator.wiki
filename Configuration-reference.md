@@ -1,5 +1,3 @@
-## Configurations
-
 For ease of use, configs are ini files. Some properties may be duplicated to specify multiple values.
 
 The curator formats strings using `libfmt`. See its [format string syntax](https://fmt.dev/latest/syntax.html) for help on how to write formats.
