@@ -43,3 +43,22 @@ Available fields for `args`:
     * {from} - The path of the file to process
     * {to} - The path to the directory to where outputs should be emitted
     * {source_path} - The full path to the file or directory that triggered the workflow
+
+### Store config
+
+| Name                 | Multi | Format   | Description
+| :------------------: | :---: | :------: | :----------------------------------------------
+| name                 | No    | `Text`   | A unique name so it can be referenced from hoppers.
+| path                 | No    | `Text`   | The format of presented file paths
+| thumbnail_resolution | No    | `Number` | The maximum number of pixels per side of a thumbnail
+| thumbnail_path       | No    | `Text`   | The format of thumbnails paths for presented files
+| move_strategy        | No    | `Text`   | How the store accept files, `link` (default) for hard links, `symblink` for symbolic links, and `copy` for copy the file. Note that the service does not check whether hard links are supported and will promptly fail if the destination is not on the same file system
+
+Available fields for `path` and `thumbnail_path`:
+
+    * {source_name} - The name of the original file/directory
+    * {source_stem} - The name of the original file/directory without extensions
+    * {file_name} - The name of the file being projected
+    * {file_stem} - The name of the file being projected without extensions
+    * {group_id} - The numeric id unique to the file's group
+    * {index} - The numeric (one based) id unique to the file within its group
