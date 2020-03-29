@@ -1,7 +1,6 @@
 For ease of use, configs are ini files. Some properties may be duplicated to specify multiple values.
 
 The curator formats strings using `libfmt`. See its [format string syntax](https://fmt.dev/latest/syntax.html) for help on how to write formats.
-
 ### Common config properties
 
 These properties are common to `hopper`, `transform`, and `store` configurations.
@@ -26,6 +25,7 @@ Testable properties:
 | path      | No    | `Path` | The path to the directory that should be watched for changes. Note that a change will only trigger the first hopper to match it.
 | transform | Yes   | `Text` | A name of a transform appropriate for files matched by this hopper.
 | store     | Yes   | `Text` | A name of a store to which files should be offered.
+| save      | Yes   | `Text` | A name of a property to save on the group that would be created for this file/directory/archive.
 
 ### Transform config
 
@@ -50,7 +50,7 @@ Available fields for `args`:
 | path                 | No    | `Text`   | The format of presented file paths
 | thumbnail_resolution | No    | `Number` | The maximum number of pixels per side of a thumbnail
 | thumbnail_path       | No    | `Text`   | The format of thumbnails paths for presented files
-| move_strategy        | No    | `Text`   | How the store accept files, `link` (default) for hard links, `symblink` for symbolic links, and `copy` for copy the file. Note that the service does not check whether hard links are supported and will promptly fail if the destination is not on the same file system
+| transfer_method      | No    | `Text`   | How the store accept files, `link` (default) for hard links, `symblink` for symbolic links, and `copy` for copy the file. Note that the service does not check whether hard links are supported and will promptly fail if the destination is not on the same file system
 
 Available fields for `path` and `thumbnail_path`:
 
@@ -58,5 +58,12 @@ Available fields for `path` and `thumbnail_path`:
     * {source_stem} - The name of the original file/directory without extensions
     * {file_name} - The name of the file being projected
     * {file_stem} - The name of the file being projected without extensions
+    * {file_extension} - The extension of the file (if any) without the dot
     * {group_id} - The numeric id unique to the file's group
     * {index} - The numeric (one based) id unique to the file within its group
+
+### Service config
+
+| Name                 | Multi | Format   | Description
+| :------------------: | :---: | :------: | :----------------------------------------------
+| collection_path      | No    | `Path`   | The location where index directories are stored. This must reside within the same filesystem as the stores and must never be deleted.
