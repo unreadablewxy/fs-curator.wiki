@@ -11,7 +11,7 @@ The program performs uniqueness checking via two kinds of hashing.
 3. When the conflict is resolved, the operator is required to rename the WIP file to set its extension to ".continue"
 4. At which point the service tries to resume the import process. If there are problems, a new WIP file will be created and the interaction repeats from step 2
 
-## Conflict Actions
+## Resolving Conflicts
 
 In this section, we explain how to respond to different kinds of conflicts
 
