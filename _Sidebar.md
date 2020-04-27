@@ -1,7 +1,7 @@
 ### Usage
-[Deduplication](./deduplication)
+[Deduplication](./Deduplication)
 
-[Capture Groups](./Using-capture-groups)
+[Capture Groups](./Capture-Groups)
 
 [Config Reference](./Configuration-reference)
 
