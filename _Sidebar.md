@@ -5,7 +5,9 @@
 
 [Config Reference](./Configuration-Reference)
 
-[Rebuilding Stores](./Projecting-Views)
+### Advanced Usage
+
+[Stores as Views](./Projecting-Views)
 
 ### Design
 [Error Handling](./Error-Handling)
