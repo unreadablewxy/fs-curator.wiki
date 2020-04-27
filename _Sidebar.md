@@ -11,5 +11,3 @@
 
 ### Design
 [Error Handling](./Error-Handling)
-
-[WIP-Files](./WIP-Files)
