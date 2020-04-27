@@ -1,14 +1,11 @@
-For ease of use, configs are ini files. Some properties may be duplicated to specify multiple values.
-
-The curator formats strings using `libfmt`. See its [format string syntax](https://fmt.dev/latest/syntax.html) for help on how to write formats.
 ### Common config properties
 
 These properties are common to `hopper`, `transform`, and `store` configurations.
 
-| Name    | Multi | Format | Description
-| :-----: | :---: | :----: | :------------------------------------------------
-| include | Yes   | `property_name Value\|Regex` | Tests that a specific contextual property of a file is equal to a value or matches a regex. A file must pass all include tests.
-| exclude | Yes   | `property_name Value\|Regex` | The opposite of `include`. Except a file is excluded if any exclusion rule is matched.
+| Name    | Multi | Format                       | Description
+| :-----: | :---: | :--------------------------: | :------------------------------------------------
+| include | Yes   | `property_name Value\|Regex` | Tests that a specific contextual property of a file is equal to a value or matches a regex. A file must pass all include tests
+| exclude | Yes   | `property_name Value\|Regex` | The opposite of `include`. Except a file is excluded if any exclusion rule is matched
 
 Testable properties:
 
@@ -20,21 +17,22 @@ Testable properties:
 
 ### Hopper config
 
-| Name      | Multi | Format | Description
-| :-------: | :---: | :----: | :----------------------------------------------
-| path      | No    | `Path` | The path to the directory that should be watched for changes. Note that a change will only trigger the first hopper to match it.
-| transform | Yes   | `Text` | A name of a transform appropriate for files matched by this hopper.
-| store     | Yes   | `Text` | A name of a store to which files should be offered.
-| save      | Yes   | `Text` | A name of a property to save on the group that would be created for this file/directory/archive.
+| Name            | Multi | Format   | Optional | Description
+| :-------------: | :---: | :------: | :------: | :----------------------------------------------
+| path            | No    | `Path`   | No       | The path to the directory that should be watched for changes. Note that a change will only trigger the first hopper to match it
+| store           | Yes   | `Text`   | No       | A name of a store to which files should be offered
+| transform       | Yes   | `Text`   | Yes      | A name of a transform appropriate for files matched by this hopper
+| save            | Yes   | `Text`   | Yes      | A name of a property to save on the group that would be created for this file/directory/archive
+| phash_threshold | Yes   | `Number` | Yes      | A number between 0 to 64 indicating the amount of difference an image must have to all others for it to be considered unique
 
 ### Transform config
 
-| Name      | Multi | Format | Description
-| :-------: | :---: | :----: | :----------------------------------------------
-| name      | No    | `Text` | A unique name so it can be referenced from hoppers.
-| exec      | No    | `Path` | The path to the executable to invoke.
-| args      | No    | `Text` | The format of the arguments to pass to the executable.
-| consume   | No    | `Bool` | If `yes` or `true`, deletes the `{from}` file if the command does not
+| Name      | Multi | Format | Optional | Description
+| :-------: | :---: | :----: | :------: | :----------------------------------------------
+| name      | No    | `Text` | No       | A unique name so it can be referenced from hoppers
+| exec      | No    | `Path` | No       | The path to the executable to invoke
+| args      | No    | `Text` | No       | The format of the arguments to pass to the executable
+| consume   | No    | `Bool` | Yes      | If `yes` or `true`, deletes the `{from}` file if the command does not
 
 Available fields for `args`:
 
@@ -44,13 +42,14 @@ Available fields for `args`:
 
 ### Store config
 
-| Name                 | Multi | Format   | Description
-| :------------------: | :---: | :------: | :----------------------------------------------
-| name                 | No    | `Text`   | A unique name so it can be referenced from hoppers.
-| path                 | No    | `Text`   | The format of presented file paths
-| thumbnail_resolution | No    | `Number` | The maximum number of pixels per side of a thumbnail
-| thumbnail_path       | No    | `Text`   | The format of thumbnails paths for presented files
-| transfer_method      | No    | `Text`   | How the store accept files, `link` (default) for hard links, `symblink` for symbolic links, and `copy` for copy the file. Note that the service does not check whether hard links are supported and will promptly fail if the destination is not on the same file system
+| Name                 | Multi | Format   | Optional | Description
+| :------------------: | :---: | :------: | :------: | :----------------------------------------------
+| name                 | No    | `Text`   | No       | A unique name so it can be referenced from hoppers
+| path                 | No    | `Text`   | No       | The format of presented file paths
+| thumbnail_resolution | No    | `Number` | Yes      | The maximum number of pixels per side of a thumbnail
+| thumbnail_aspect     | No    | `Text`   | Yes      | The aspect ratio of thumbnails. The thumbnail will be cropped to fit this
+| thumbnail_path       | No    | `Text`   | Yes      | The format of thumbnails paths for presented files
+| transfer_method      | No    | `Text`   | Yes      | How the store accept files, `link` (default) for hard links, `symblink` for symbolic links, and `copy` for copy the file. Note that the service does not check whether hard links are supported and will promptly fail if the destination is not on the same file system
 
 Available fields for `path` and `thumbnail_path`:
 
