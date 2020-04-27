@@ -2,7 +2,7 @@ The program performs uniqueness checking via two kinds of hashing.
 * Binary - Using the [murmur3 algorithm](https://en.wikipedia.org/wiki/MurmurHash) the service is able to definitively determine if a file is an exact copy of another in your collection.
 * Perceptual - With the [PHash](https://www.phash.org/) algorithm, specifically the MIT licensed variant from the [OpenCV project](https://docs.opencv.org/3.4/d4/d93/group__img__hash.html), the program checks images against other images to see if they look similar to eachother.
 
-# Resolving Conflicts
+## Resolving Conflicts
 
 1. Uniqueness checking occurs just before files are imported into the mono-collection
 2. If any files fail either checks, the process aborts and a work-in-progress (WIP) file is created based 
@@ -11,7 +11,7 @@ The program performs uniqueness checking via two kinds of hashing.
 3. When the conflict is resolved, the operator is required to rename the WIP file to set its extension to ".continue"
 4. At which point the service tries to resume the import process. If there are problems, a new WIP file will be created and the interaction repeats from step 2
 
-# Conflict Actions
+## Conflict Actions
 
 In this section, we explain how to respond to different kinds of conflicts
 
