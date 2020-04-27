@@ -3,7 +3,9 @@
 
 [Capture Groups](./Capture-Groups)
 
-[Config Reference](./Configuration-reference)
+[Config Reference](./Configuration-Reference)
+
+[Rebuilding Stores](./Projecting-Views)
 
 ### Design
 [Error Handling](./Error-Handling)
