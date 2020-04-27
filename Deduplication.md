@@ -5,7 +5,7 @@ The program performs uniqueness checking via two kinds of hashing.
 ## Operating Procedure
 
 1. Uniqueness checking occurs just before files are imported into the mono-collection
-2. If any files fail either checks, the process aborts and a work-in-progress (WIP) file is created based 
+2. If any files fail either checks, the process aborts and a work-in-progress (WIP) file is created 
     * The WIP file is the program's way of asking for instructions on how it should proceed
     * The file will named based on and placed in the same location as the affected file / directory
 3. When the conflict is resolved, the operator is required to rename the WIP file to set its extension to ".continue"
@@ -13,7 +13,7 @@ The program performs uniqueness checking via two kinds of hashing.
 
 ## Resolving Conflicts
 
-In this section, we explain how to respond to different kinds of conflicts
+In this section, we explain how to respond to different kinds of conflicts and their correct response
 
 * peer checksum - Two or more files being imported seems to be the same
     * This typically happens when importing directories or archives containing duplicate files
