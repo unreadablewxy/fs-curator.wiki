@@ -19,6 +19,14 @@ In this section, we explain how to respond to different kinds of conflicts and t
     * This typically happens when importing directories or archives containing duplicate files
     * The operator is expected to delete one of the files and remove the entry for the other from the WIP file
 
+```ini
+[properties]
+source_path = /home/user/in/new_file.jpg
+source_type = file
+
+[conflicts]
+new_file.jpg = #checksum 09b55510302157e82d41d4be2d41d4be
+```
 * checksum - This means the file already exists in the collection
     * The correct response here is to drop the duplicate file. Or specify `combine` which will merge the group belonging of the existing file into the group for the newly imported file
 
