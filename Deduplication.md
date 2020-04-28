@@ -14,18 +14,6 @@ The program performs uniqueness checking via two kinds of hashing.
 ## Resolving Conflicts
 
 In this section, we explain how to respond to different kinds of conflicts and their correct response
-```ini
-[properties]
-source_path = /home/user/in/new_files
-source_type = directory
-
-[conflicts]
-new_file1.jpg = #peer checksum 09b55510302157e82d41d4be2d41d4be
-new_file2.jpg = #peer checksum 09b55510302157e82d41d4be2d41d4be
-```
-* peer checksum - Two or more files being imported seems to be the same
-    * This typically happens when importing directories or archives containing duplicate files
-    * The operator is expected to delete one of the files and remove the entry for the other from the WIP file
 
 ```ini
 [properties]
@@ -35,8 +23,23 @@ source_type = file
 [conflicts]
 new_file.jpg = #checksum 09b55510302157e82d41d4be2d41d4be
 ```
+
 * checksum - This means the file already exists in the collection
     * The correct response here is to drop the duplicate file. Or specify `combine` which will merge the group belonging of the existing file into the group for the newly imported file
+
+```ini
+[properties]
+source_path = /home/user/in/new_files
+source_type = directory
+
+[conflicts]
+new_file1.jpg = #peer checksum 09b55510302157e82d41d4be2d41d4be
+new_file2.jpg = #peer checksum 09b55510302157e82d41d4be2d41d4be
+```
+
+* peer checksum - Two or more files being imported seems to be the same
+    * This typically happens when importing directories or archives containing duplicate files
+    * The operator is expected to delete one of the files and remove the entry for the other from the WIP file
 
 * perceptual - The file appears to be visually similar to a file that already exists in the mono-collection 
     * The file has already passed the binary uniqueness check
