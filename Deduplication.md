@@ -13,7 +13,9 @@ The program performs uniqueness checking via two kinds of hashing.
 
 ## Resolving Conflicts
 
-In this section, we explain how to respond to different kinds of conflicts and their correct response
+In this section, we explain how to respond to different kinds of conflicts and the correct response for each. 
+
+The quoted are examples of contents in a WIP file one is expected to encounter for each kind of conflict.
 
 ```ini
 [properties]
@@ -41,6 +43,14 @@ new_file2.jpg = #peer checksum 09b55510302157e82d41d4be2d41d4be
     * This typically happens when importing directories or archives containing duplicate files
     * The operator is expected to delete one of the files and remove the entry for the other from the WIP file
 
+```ini
+[properties]
+source_path = /home/user/in/new_file.jpg
+source_type = file
+
+[conflicts]
+new_file.jpg = #perceptual 09b55510302157e8
+```
 * perceptual - The file appears to be visually similar to a file that already exists in the mono-collection 
     * The file has already passed the binary uniqueness check
     * If the visual difference is significant to the operator, this conflict may be dismissed by specifying `ignore` action
