@@ -3,6 +3,8 @@
 
 [Capture Groups](./Capture-Groups)
 
+[Querying](./Querying)
+
 [Config Reference](./Configuration-Reference)
 
 ### Advanced Usage
