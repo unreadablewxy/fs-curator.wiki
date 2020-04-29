@@ -9,7 +9,7 @@
 
 ### Advanced Usage
 
-[The Mono-collection](.The-Mono-collection)
+[The Mono-collection](./The-Mono-collection)
 
 [Stores as Views](./Projecting-Views)
 
