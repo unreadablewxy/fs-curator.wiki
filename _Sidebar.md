@@ -3,7 +3,7 @@
 
 [Capture Groups](./Capture-Groups)
 
-[Querying](./Querying)
+[Console Commands](./Commands)
 
 [Config Reference](./Configuration-Reference)
 
