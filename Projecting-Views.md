@@ -12,7 +12,7 @@ This workflow is rooted in a rejection of directory trees as the way to organize
     * Any mistakes incurred at the planning of the structure taxes all workflows until it is fixed
     * The longer a sub-optimal solution is tolerated, the higher the cost of fixing it, a vicious cycle
 * Subjective because an operator's concept of "optimal" is subject to their browsing habits
-    * A pure example is that reasonable people can disagree whether photos should be grouped by depicted 
+    * A pure example is that reasonable people can disagree whether photos should be grouped by what is depicted or related events
     * The problem also applies for failure to anticipate workflows that doesn't yet exist
 * Unoptimized trees has the worst performance and discoverability characteristics because they are inconsistent
     * A directory tree of sufficient size will be useful to no-one. This is because trees naturally occlude one's perception and the only widely supported search feature is file names.
