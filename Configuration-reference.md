@@ -1,4 +1,4 @@
-### Common config properties
+## Common config properties
 
 These properties are common to `hopper`, `transform`, and `store` configurations.
 
@@ -10,12 +10,15 @@ These properties are common to `hopper`, `transform`, and `store` configurations
 Testable properties:
 
     * source_type - What triggered the workflow, "directory" or "file"
-    * source_path - The full path to the file or directory that triggered the workflow
-    * source_name - The name of the file that triggered the workflow
-    * source_stem - Same as `source_name` but without file extensions
+    * source_path - (deprecated) The full path to the file or directory that triggered the workflow
+    * source_name - (deprecated) The name of the file that triggered the workflow
+    * source_stem - (deprecated) Same as `source_name` but without file extensions
     * file_path - The full path of the individual files being considered, if the original file is an archive, this will bind to the extracted files
+    * file_name - The full name of the file extension and all
+    * file_stem - The name of the considered file, without its extension
+    * file_extension - The extension of the file considered file, without a dot
 
-### Hopper config
+## Hopper config
 
 | Name            | Multi | Format   | Optional | Description
 | :-------------: | :---: | :------: | :------: | :----------------------------------------------
@@ -25,7 +28,7 @@ Testable properties:
 | save            | Yes   | `Text`   | Yes      | A name of a property to save on the group that would be created for this file/directory/archive
 | phash_threshold | Yes   | `Number` | Yes      | A number between 0 to 64 indicating the amount of difference an image must have to all others for it to be considered unique
 
-### Transform config
+## Transform config
 
 | Name      | Multi | Format | Optional | Description
 | :-------: | :---: | :----: | :------: | :----------------------------------------------
@@ -40,7 +43,7 @@ Available fields for `args`:
     * {to} - The path to the directory to where outputs should be emitted
     * {source_path} - The full path to the file or directory that triggered the workflow
 
-### Store config
+## Store config
 
 | Name                 | Multi | Format   | Optional | Description
 | :------------------: | :---: | :------: | :------: | :----------------------------------------------
@@ -53,16 +56,17 @@ Available fields for `args`:
 
 Available fields for `path` and `thumbnail_path`:
 
-    * {source_name} - The name of the original file/directory
-    * {source_stem} - The name of the original file/directory without extensions
+    * {source_name} - (deprecated) The name of the original file/directory
+    * {source_stem} - (deprecated) The name of the original file/directory without extensions
     * {file_name} - The name of the file being projected
     * {file_stem} - The name of the file being projected without extensions
     * {file_extension} - The extension of the file (if any) without the dot
     * {group_id} - The numeric id unique to the file's group
     * {index} - The numeric (one based) id unique to the file within its group
 
-### Service config
+## Service config
 
-| Name                 | Multi | Format   | Description
-| :------------------: | :---: | :------: | :----------------------------------------------
-| collection_path      | No    | `Path`   | The location where index directories are stored. This must reside within the same filesystem as the stores and must never be deleted.
+| Name            | Multi | Format   | Description
+| :-------------: | :---: | :------: | :----------------------------------------------
+| collection_path | No    | `Path`   | The location where index directories are stored. This must reside within the same filesystem as the stores and must never be deleted.
+| log_level       | No    | `String` | The level the daemon should log at: debug; (default) info; warning; error
