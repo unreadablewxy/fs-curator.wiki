@@ -1,8 +1,9 @@
-Named capture can not serve as complete replacements for `source_name`, `source_stem`, and `source_path` because some times a value can not be extracted from a path. But rather the path's location implies something about the files placed into it.
+Named capture groups (NCGs) creates properties that can be tested and used in path formatting. As of version 0.1.1, they can be persisted for rebuilding stores.
 
-Hopper constants fills this gap by allowing a hopper to bind whatever value it wants to a property name that can then be used to generate a path. They behave the same as named capture groups and can be saved on the groups via the `save` hopper configuration.
+However NCGs are not complete replacements for `source_name`, `source_stem`, and `source_path` because some times a value can not be extracted from a path. But rather the path's location implies something about the files placed into it.
 
-Hopper constants are defined via the following syntax in config files
+Hopper constants fills this gap by allowing a hopper to bind whatever value it wants to a property.
+
 ```
 [hopper]
 %NAME = value
