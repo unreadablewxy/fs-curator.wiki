@@ -7,6 +7,8 @@
 
 [Config Reference](./Configuration-Reference)
 
+[Hopper Defined Constants](./Hopper-Constants)
+
 ### Advanced Usage
 
 [The Mono-collection](./The-Mono-collection)
