@@ -51,4 +51,6 @@ include = file_extension /^(?:jpe?g|gif|a?png|bmp)$/i
 path = /home/user/books/{title}/{index}.{file_extension}
 ```
 
-During normal ingestion files will be correctly routed to both without the need to define the `kind` attribute. However, this becomes useful when the stores must be rebuilt. At which point the `kind` and `title` values will be available for path formatting.
+During normal ingestion files will be correctly routed to both without the need to define the `kind` attribute. 
+
+However, this becomes useful when the stores must be rebuilt. At which point the `kind` and `title` values will be available for filtering and path formatting. Which in this case allows one to offer their entire collection to a store and it will decide which actually contains the right "kind" of content it wants in its directory structure
