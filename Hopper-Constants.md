@@ -4,7 +4,7 @@ However NCGs are not complete replacements for `source_name`, `source_stem`, and
 
 Hopper constants fills this gap by allowing a hopper to bind whatever value it wants to a property.
 
-```
+```ini
 [hopper]
 %NAME = value
 ```
@@ -15,7 +15,7 @@ The following configuration ingests images in two ways, as single pictures or as
 * The former is expected to be loose pictures
 * The later is expected to be pages of a book
 
-```
+```ini
 [hopper]
 path = /home/user/download
 include = file_name /(.+?)\.(?:jpe?g|gif|a?png|bmp)$/i name
@@ -37,7 +37,7 @@ save = kind
 
 Here's the relevant store configs
 
-```
+```ini
 [store]
 name = pictures
 include = %kind picture
