@@ -3,6 +3,8 @@
 
 [Capture Groups](./Capture-Groups)
 
+[File Groups](./File-Groups)
+
 [Console Commands](./Commands)
 
 [Config Reference](./Configuration-Reference)
