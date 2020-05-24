@@ -18,4 +18,7 @@
 [Stores as Views](./Projecting-Views)
 
 ### Design
+
 [Error Handling](./Error-Handling)
+
+[IPC Protocol Reference](./IPC-Protocol)
