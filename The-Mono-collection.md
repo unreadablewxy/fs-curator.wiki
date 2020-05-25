@@ -1,7 +1,5 @@
 > This article is WIP, expect informal language and vague descriptions
 
-# The Mono Collection
-
 In some ways, the mono-collection vs views philosophy is an old idea made new.
 
 * Keep all data in a single location, creating read-only "copies" for people to interact with.
