@@ -16,7 +16,7 @@ Serving as the deduplication index. This directory contains hard links of all fi
 
 * Files are named as `SIZE_CHECKSUM.EXTENSION`
 * Any file not hard linked to this directory will not participate in binary deduplication
-* Patrolling this directory (with `curator -p by-id`) will correct errors in:
+* Patrolling this directory (with `curator -p by-id`) will correct inconsistencies in:
     * File size
     * Checksum
     * Extension
@@ -27,8 +27,14 @@ Serving as the deduplication index. This directory contains hard links of all fi
 Global ordering and related-files grouping is implemented by this index.
 
 * Files are pathed as `GROUP_ID/INDEX` (without extensions)
-* This index exists to allow related files to be quickly found
-* Patrolling this directory (with `curator -p by-order`) will correct errors in:
+* This index exists to allow related files to be quickly found by their numeric IDs
+* Each group directory holds its properties as xattrs or ADS'
+    * Windows users can edit the ADS' directly with notepad like one would with any file `notepad FILE_PATH:user.ATTRIBUTE`
+    * *nix users can interact with xattrs using `getfattrs` `setfattrs` from the shell
+* Files that does not appear in this index does not participate in perceptual hash deduplication
+* Files missing group data can not participate in group merging
+* Incorrectly set group IDs will cause the wrong group to be merged
+* Patrolling this directory (with `curator -p by-order`) will correct inconsistencies in:
     * Non-contiguous file indices
     * Group ID
     * Index
