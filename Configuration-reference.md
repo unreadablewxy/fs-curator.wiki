@@ -70,3 +70,4 @@ Available fields for `path` and `thumbnail_path`:
 | :-------------: | :---: | :------: | :----------------------------------------------
 | collection_path | No    | `Path`   | The location where index directories are stored. This must reside within the same filesystem as the stores and must never be deleted.
 | log_level       | No    | `String` | The level the daemon should log at: debug; (default) info; warning; error
+| ipc_socket      | No    | `Path`   | The path of the unix domain socket used to control the daemon
