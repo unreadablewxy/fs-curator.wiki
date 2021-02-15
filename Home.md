@@ -3,7 +3,9 @@ Think of this wiki as an "operations manual" for how to deploy the service to so
 Below is a brief on configuration concepts. For a full list of all configuration properties and how to use them see the [Configurations Reference](./Configuration-reference)
 
 # How it works
-
+<p align="center">
+<img src="https://user-images.githubusercontent.com/18103838/107939229-4f5a3e80-6f3b-11eb-8031-f58af024200c.png" alt="Typical fs-curator pipeline" height="500" />
+</p>
 
 * Directories are nominated as `hopper`s. Which are then watched for rename / move events. As well as closed for writing events for files. 
 * The file or directory is then offered to `transform`s which performs changes in a colocated temporary directory.
