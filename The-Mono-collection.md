@@ -39,9 +39,26 @@ Global ordering and related-files grouping is implemented by this index.
     * Group ID
     * Index
 
-## The thumbnails directory
+## The cache directory
+
+The root of all ephemeral data, it is perfectly safe to delete any descendent of this directory
+
+### The cache/thumbnails directory
 
 All thumbnails generated are eventually linked to a file from this directory.
 
-* Files are named as `GROUP_ID-INDEX.png`
-* Only PNG thumbnails are currently supported (though JPEG & APNG support are planned)
+* Files are named as `{GROUP_ID}-{INDEX}-{ASPECT_W}x{ASPECT_H}p{RESOLUTION}q{QUALITY}.{png|jpeg}`
+    * Without the curly brackets `{}`
+
+### The phash cache file
+
+This binary file contains the the PHashes of all files keyed by their group ID & index
+
+Format is as follows:
+* uint64_t magicNumber = 0x98870057b47df89
+* Entries[]
+    * uint32_t groupID
+    * uint32_t index
+    * uint64_t PHash
+
+The values in this file are ignored for groups whose directory, the immediate children of the `by-order` index, is modified more recently than this file. So it is important the filesystem correctly record directory `mtime` when their descendants change
