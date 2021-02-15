@@ -3,13 +3,13 @@
 
 [Capture Groups](./Capture-Groups)
 
+[Hopper Defined Constants](./Hopper-Constants)
+
 [File Groups](./File-Groups)
 
 [Console Commands](./Commands)
 
 [Config Reference](./Configuration-Reference)
-
-[Hopper Defined Constants](./Hopper-Constants)
 
 ### Advanced Usage
 
