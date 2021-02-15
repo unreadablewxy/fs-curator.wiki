@@ -4,6 +4,7 @@ Below is a brief on configuration concepts. For a full list of all configuration
 
 # How it works
 
+
 * Directories are nominated as `hopper`s. Which are then watched for rename / move events. As well as closed for writing events for files. 
 * The file or directory is then offered to `transform`s which performs changes in a colocated temporary directory.
 * Transforms are repeated until no further transforms are possible.
