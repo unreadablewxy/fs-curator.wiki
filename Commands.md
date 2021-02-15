@@ -2,7 +2,7 @@ While the daemon is running, it can be controlled via several commands
 
 The following depicts what some of the command effectively does in relation to how the pipeline typically work
 
-![fs-curator pipeline - block diagram](https://user-images.githubusercontent.com/18103838/107951012-766d3c00-6f4c-11eb-8ddc-8bd6c43c0d8f.png)
+![fs-curator pipeline - block diagram](https://user-images.githubusercontent.com/18103838/107951271-eda2d000-6f4c-11eb-8d51-5594de681c75.png)
 
 ## Rebuild A Store
 
