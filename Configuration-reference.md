@@ -52,6 +52,7 @@ Available fields for `args`:
 | thumbnail_resolution | No    | `Number` | Yes      | The maximum number of pixels per side of a thumbnail
 | thumbnail_aspect     | No    | `Text`   | Yes      | The aspect ratio of thumbnails. The thumbnail will be cropped to fit this
 | thumbnail_path       | No    | `Text`   | Yes      | The format of thumbnails paths for presented files
+| thumbnail_format     | No    | `Text`   | Yes      | The kind of thumbnail to produce: PNG (default), or JPEG## (eg. JPEG92 for 92% quality jpeg)
 | transfer_method      | No    | `Text`   | Yes      | How the store accept files, `link` (default) for hard links, `symblink` for symbolic links, and `copy` for copy the file. Note that the service does not check whether hard links are supported and will promptly fail if the destination is not on the same file system
 
 Available fields for `path` and `thumbnail_path`:
