@@ -1,9 +1,23 @@
-> This article is WIP, expect informal language and vague descriptions
+Whilst operating in the mono-collection it is important to avoid seeing files as singular units of data
+* Humans typically treat files as having exactly one path
+* However to a modern file system, a path is just a moniker created for the benefit of humans
+    * It is perfectly valid for a file to be referred to via multiple monikers (paths)
+    * To a human this looks like a file existing in multiple directories at the same time but using only the space of one
+    * This feature of the file system is known as "hard links" and has been around for decades
+* File systems have first class representation for attaching meta-data to files
+    * On windows, alternate-streams allows one to store multiple blocks of data in the same path
+    * On *nix, xattrs allows attaching arbitrary name:value pairs to any file
+    * They're not corrupted by tools that are not aware of them
+    * They're not lost if files are moved or renamed
+    * They're well integrated with existing file sharing protocols like SMB, NFS, etc
+    * They're attached to the files, not its paths. So they're always strongly consistent between hard links
+* File systems are exceedingly adept at fetching attribute & descendant information given the full path of a file or directory
+    * By using predictable paths generated from file attributes (i.e. name a file by hash) we can implement exact match queries
+    * By using path separators as delimiters, we can build prefix searches that help reduce the amount of data scanning needed
+    * These are the hallmarks of NoSQL querying mechanisms found in distributed systems storage tech, which when combined with hard links, lets us realize the resilience and performance characteristics of DS design principles without the storage cost of denormalization
+* Best part of all is that since we're using mechanisms native to the filesystem, it is able to make better decisions concerning caching & partial reads, which typically manifests as better performance and lower disk wear
 
-In some ways, the mono-collection vs views philosophy is an old idea made new.
-
-* Keep all data in a single location, creating read-only "copies" for people to interact with.
-* Should a copy ceases to be useful or becomes corrupted, destroy it or recreate based on new rules.
+## Guarantees
 
 The mono-collection is designed to be human operable. However given its importance, an operator must be aware of the service's guarantees and expectations whilst making changes.
 * The system effectively never delete files from the mono-collection.
