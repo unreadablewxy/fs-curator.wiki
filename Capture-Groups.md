@@ -9,7 +9,7 @@ The service supports using regular expression capture groups to extract pieces o
 If a file contains a hash in brackets eg: `file name [sha hash].mkv`. It can be matched by a hopper with this inclusion format.
 ```ini
 [hopper]
-include = file_path /([^\[]+?)\s*\[([^\]]+)\]\.mkv$/ file_plain_name file_hash
+include = file_path /(?<file_plain_name>[^\[]+?)\s*\[(?<file_hash>[^\]]+)\]\.mkv$/
 transform = check_integrity
 store = storage
 ```
