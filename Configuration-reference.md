@@ -10,9 +10,6 @@ These properties are common to `hopper`, `transform`, and `store` configurations
 Testable properties:
 
     * source_type - What triggered the workflow, "directory" or "file"
-    * source_path - (deprecated) The full path to the file or directory that triggered the workflow
-    * source_name - (deprecated) The name of the file that triggered the workflow
-    * source_stem - (deprecated) Same as `source_name` but without file extensions
     * file_path - The full path of the individual files being considered, if the original file is an archive, this will bind to the extracted files
     * file_name - The full name of the file extension and all
     * file_stem - The name of the considered file, without its extension
@@ -41,7 +38,6 @@ Available fields for `args`:
 
     * {from} - The path of the file to process
     * {to} - The path to the directory to where outputs should be emitted
-    * {source_path} - The full path to the file or directory that triggered the workflow
 
 ## Store config
 
@@ -57,8 +53,6 @@ Available fields for `args`:
 
 Available fields for `path` and `thumbnail_path`:
 
-    * {source_name} - (deprecated) The name of the original file/directory
-    * {source_stem} - (deprecated) The name of the original file/directory without extensions
     * {file_name} - The name of the file being projected
     * {file_stem} - The name of the file being projected without extensions
     * {file_extension} - The extension of the file (if any) without the dot
