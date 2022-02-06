@@ -18,7 +18,7 @@ The following configuration ingests images in two ways, as single pictures or as
 ```ini
 [hopper]
 path = /home/user/download
-include = file_name /(.+?)\.(?:jpe?g|gif|a?png|bmp)$/i name
+include = file_name /(?<name>.+?)\.(?:jpe?g|gif|a?png|bmp)$/i
 store = pictures
 %kind = picture
 save = title
@@ -26,7 +26,7 @@ save = kind
 
 [hopper]
 path = /home/user/download
-include = file_stem /(.+?)(?:\s*\((?:.+?)\))?$/i title
+include = file_stem /(?<title>.+?)(?:\s*\((?:.+?)\))?$/i
 include = file_extension zip
 transform = unzip
 store = books
