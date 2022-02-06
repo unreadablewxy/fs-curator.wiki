@@ -1,10 +1,7 @@
-The service supports using regular expression capture groups to extract pieces of source paths for use as parameters into later stages.
-* Inclusion expressions of `hopper`s may bind names to their capture groups like so: `property expression group_name1 group_name2 ..`
-* Inline capture group names are not supported for now.
-* The names binds to the matches by position. Please be aware of this when making expressions containing alternatives.
-* If two or more expressions declares capture a group named `X`, the value captured from the last expression is bound to the name.
+The service supports using Perl Compatible Regular Expression (PCRE) capture groups to extract pieces of source paths for use as parameters into later stages.
+* Inclusion expressions of `hopper`s may bind names to their capture groups like so: `property /expression/`
 * Captured values may be used both for formatting purposes as well as filtering. Names may not clash with existing reserved names.
-* In case it wasn't obvious, capture group extraction is an all or nothing process, only the matched hopper's captured values shall be passed down.
+* In case it wasn't obvious, only the matched hopper's captured values shall be passed down in the pipeline.
 
 If a file contains a hash in brackets eg: `file name [sha hash].mkv`. It can be matched by a hopper with this inclusion format.
 ```ini
